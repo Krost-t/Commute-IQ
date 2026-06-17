@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'ss02', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(
+        1200px 600px at 12% -10%,
+        rgba(201, 146, 74, 0.06),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 700px at 110% 110%,
+        rgba(201, 146, 74, 0.04),
+        transparent 55%
+      );
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background-color: theme('colors.accent.DEFAULT');
+    color: theme('colors.paper.DEFAULT');
+  }
+
+  *:focus-visible {
+    outline: 1px solid theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' on, 'zero' on;
+  }
+
+  .eyebrow {
+    @apply text-2xs uppercase tracking-widest text-ink-muted font-medium;
+  }
+
+  .topo-fade {
+    background-image: theme('backgroundImage.topo');
+    background-size: 240px 240px;
+  }
+}
+
+.leaflet-container {
+  background: theme('colors.paper.deep');
+  font-family: theme('fontFamily.sans');
+}
+
+.leaflet-tile-pane {
+  filter: saturate(0.9) hue-rotate(-6deg);
+}
+
+.leaflet-control-attribution {
+  background: rgba(15, 13, 8, 0.72) !important;
+  color: theme('colors.ink.muted') !important;
+  font-size: 10px !important;
+  font-family: theme('fontFamily.sans');
+  backdrop-filter: blur(6px);
+}
+
+.leaflet-control-attribution a {
+  color: theme('colors.ink.soft') !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid theme('colors.line.strong') !important;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 2px !important;
+  overflow: hidden;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(29, 26, 20, 0.92) !important;
+  color: theme('colors.ink.soft') !important;
+  border: none !important;
+  font-family: theme('fontFamily.sans') !important;
+  font-weight: 500 !important;
+  backdrop-filter: blur(4px);
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(38, 33, 26, 0.98) !important;
+  color: theme('colors.accent.DEFAULT') !important;
+}
+
+.leaflet-control-zoom-in {
+  border-bottom: 1px solid theme('colors.line.strong') !important;
+}
+
+.trace-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+.trace-marker__inner {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: theme('fontFamily.mono');
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: theme('colors.paper.deep');
+  border: 1.5px solid theme('colors.ink.DEFAULT');
+}
+
+.trace-marker__inner::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0.35;
+  animation: marker-pulse 2.4s ease-out infinite;
+}
+
+.trace-marker__inner--origin {
+  background: theme('colors.ink.DEFAULT');
+  color: theme('colors.paper.deep');
+}
+
+.trace-marker__inner--origin::after {
+  color: theme('colors.ink.soft');
+}
+
+.trace-marker__inner--destination {
+  background: theme('colors.accent.DEFAULT');
+  color: theme('colors.paper.deep');
+  border-color: theme('colors.accent.light');
+}
+
+.trace-marker__inner--destination::after {
+  color: theme('colors.accent.DEFAULT');
+}
+
+@keyframes marker-pulse {
+  0% { transform: scale(0.9); opacity: 0.45; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+input[type='range'].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    theme('colors.accent.DEFAULT') 0%,
+    theme('colors.accent.DEFAULT') var(--fill, 20%),
+    theme('colors.line.strong') var(--fill, 20%),
+    theme('colors.line.strong') 100%
+  );
+  outline: none;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+input[type='range'].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: theme('colors.ink.DEFAULT');
+  border: 2px solid theme('colors.paper.DEFAULT');
+  box-shadow: 0 0 0 1px theme('colors.accent.deep'), 0 2px 6px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+input[type='range'].slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: theme('colors.accent.DEFAULT');
+}
+
+input[type='range'].slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: theme('colors.ink.DEFAULT');
+  border: 2px solid theme('colors.paper.DEFAULT');
+  box-shadow: 0 0 0 1px theme('colors.accent.deep');
+  cursor: grab;
+}
+
+input[type='range'].slider::-moz-range-thumb:hover {
+  background: theme('colors.accent.DEFAULT');
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 420ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(var(--scale, 1)); }
+}
+
+.bar-fill {
+  transform-origin: left center;
+  animation: bar-grow 680ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes dial-sweep {
+  from { stroke-dashoffset: var(--circumference); }
+  to   { stroke-dashoffset: var(--dial-end); }
+}
+
+.dial-sweep {
+  animation: dial-sweep 900ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes compass-drift {
+  0%   { transform: rotate(-6deg); }
+  50%  { transform: rotate(6deg); }
+  100% { transform: rotate(-6deg); }
+}
+
+.compass-drift {
+  animation: compass-drift 12s ease-in-out infinite;
+  transform-origin: center;
+}
